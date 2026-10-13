@@ -98,7 +98,7 @@ cmake(
     env = {
         "CXXFLAGS": "-fopenmp -std=c++17 -Wno-error=maybe-uninitialized",
         "CFLAGS": "-fopenmp",
-        "LDFLAGS": "-lgomp -lstdc++",
+        "LDFLAGS": "-fopenmp",
         "CMAKE_C_COMPILER": "gcc",
         "CMAKE_CXX_COMPILER": "g++",
         "CC": "gcc",
