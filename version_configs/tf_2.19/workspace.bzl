@@ -26,9 +26,9 @@ def amd_cpu_plugin_workspace(path_prefix = "", tf_repo_name = ""):
     tf_http_archive(
         name = "zendnnl_repo",
         build_file = "//third_party:zendnnl_cmake.BUILD",
-        sha256 = "89fb81337791b442f1cbf135276a8c79e579a1c706d460cea92605e46fe6f694",
-        strip_prefix = "ZenDNN-6.1.0_rc3",
-        urls = tf_mirror_urls("https://github.com/amd/ZenDNN/archive/refs/tags/v6.1.0_rc3.tar.gz"),
+        sha256 = "4afe7d8f815d83af28c6ab9ae797364f7d2ffa4f6d9fd5bd12da848de0d4b3c3",
+        strip_prefix = "ZenDNN-6.1.0_rc4",
+        urls = tf_mirror_urls("https://github.com/amd/ZenDNN/archive/refs/tags/v6.1.0_rc4.tar.gz"),
     )
 
     http_archive(
