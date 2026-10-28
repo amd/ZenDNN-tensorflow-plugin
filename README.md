@@ -63,7 +63,7 @@ This section explains how to use the Python interface. For Java and C++ interfac
 git clone https://github.com/amd/ZenDNN-tensorflow-plugin.git
 cd ZenDNN-tensorflow-plugin/
 ```
-The repository defaults to main branch, to build the version 2.21.0.1 checkout the v2.21.0.1 branch.
+The repository defaults to main branch, checkout the v2.21.0.1 branch.
 ```
 git checkout v2.21.0.1
 ```
