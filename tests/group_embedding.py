@@ -382,6 +382,61 @@ def run_multi_table_test(name, tables_and_indices, axis):
     print(f"  got      (first 5): {result.flat[:5]}")
 
 
+def build_direct_const_index_graph(table_specs, axis):
+  """Build N x GatherV2 -> ConcatV2 with Const indices and no SafeCast.
+
+  The remapper fuses this direct pattern only when every index tensor is a
+  Const of rank <= 1. table_specs: list of (table_shape, [index arrays]) per
+  table.
+  """
+  table_phs = []
+  gathers = []
+  for t, (t_shape, idx_list) in enumerate(table_specs):
+    t_ph = tf.compat.v1.placeholder(tf.float32, shape=t_shape,
+                    name=f"table_{t}")
+    table_phs.append(t_ph)
+    for idx_np in idx_list:
+      gathers.append(tf.raw_ops.GatherV2(params=t_ph,
+                         indices=tf.constant(idx_np), axis=axis))
+  concat = tf.concat(gathers, axis=axis)
+  # The remapper replaces the ConcatV2 node with concat/_ZenGroupEmbedding,
+  # so fetch an Identity of it: fetching the concat itself fails once fused.
+  return tf.identity(concat), table_phs
+
+
+def run_direct_const_index_test(name, tables_and_indices, axis):
+  """Run a direct GatherV2 -> ConcatV2 test with Const indices."""
+  tf.compat.v1.reset_default_graph()
+
+  ref = np.concatenate(
+    [np.take(table_np, indices, axis=axis)
+     for table_np, indices_list in tables_and_indices
+     for indices in indices_list], axis=axis)
+
+  with tf.device("/CPU:0"):
+    result_op, table_phs = build_direct_const_index_graph(
+      [(table_np.shape, indices_list)
+       for table_np, indices_list in tables_and_indices], axis)
+
+  feed = {ph: table_np
+          for ph, (table_np, _) in zip(table_phs, tables_and_indices)}
+
+  config = tf.compat.v1.ConfigProto(allow_soft_placement=False)
+  with tf.compat.v1.Session(config=config) as sess:
+    result = sess.run(result_op, feed_dict=feed)
+
+  print(f"Test name: {name}")
+  if result.shape != ref.shape:
+    print(f"FAIL: {name}  shape={result.shape}, expected {ref.shape}")
+  elif np.allclose(result, ref, atol=1e-6, rtol=1e-5):
+    print(f"PASS: {name}  shape={result.shape}")
+  else:
+    max_diff = np.max(np.abs(result - ref))
+    print(f"FAIL: {name}  shape={result.shape}  max_diff={max_diff:.6f}")
+    print(f"  expected (first 5): {ref.flat[:5]}")
+    print(f"  got      (first 5): {result.flat[:5]}")
+
+
 def main():
   np.random.seed(42)
 
@@ -548,6 +603,33 @@ def main():
       (table_fpB, [idx_fp8]),
       (table_fpA, [idx_fp9, idx_fp10]),
     ],
+    axis=-1)
+
+  # =================================================================
+  # Direct GatherV2 -> ConcatV2 with Const indices (no SafeCast).
+  # Shapes of the SNAP swipe_l2 numeric input layers: the gathers copy
+  # different numbers of columns and the largest is >= 16, so every
+  # gather in the op runs through group_embedding_bag_direct.
+  # =================================================================
+
+  # --- Test 14: query numeric features, batch 1 ---
+  query_specs = [(352, 205), (127, 118), (136, 63), (35, 30)]
+  run_direct_const_index_test(
+    "direct: 4 tables [1,352]+[1,127]+[1,136]+[1,35], "
+    "205+118+63+30 columns, axis=-1",
+    [(np.random.randn(1, width).astype(np.float32),
+      [np.sort(np.random.choice(width, count, replace=False))])
+     for width, count in query_specs],
+    axis=-1)
+
+  # --- Test 15: doc numeric features, batch 8 ---
+  doc_specs = [(277, 60), (480, 220), (83, 57), (350, 27), (374, 34),
+               (311, 264)]
+  run_direct_const_index_test(
+    "direct: 6 tables [8,277..480], 60+220+57+27+34+264 columns, axis=-1",
+    [(np.random.randn(8, width).astype(np.float32),
+      [np.sort(np.random.choice(width, count, replace=False))])
+     for width, count in doc_specs],
     axis=-1)
 
   print("\nAll tests completed.")

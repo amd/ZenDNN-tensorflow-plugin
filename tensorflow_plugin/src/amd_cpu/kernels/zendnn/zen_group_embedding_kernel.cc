@@ -364,6 +364,9 @@ class ZenGroupEmbeddingOp : public OpKernel {
             ep.is_weights = false;
             ep.include_last_offset = false;
             ep.padding_idx = -1;
+            // ZenDNN places looked-up row i at dst + i * dst_stride and does
+            // not treat the default of 0 as embedding_dim.
+            ep.dst_stride = static_cast<uint64_t>(inner_size);
 
             tables_vec[op_idx] = tbl_data + o * table_outer_stride;
             indices_ptrs[op_idx] = idx.flat<T_indices>().data();
