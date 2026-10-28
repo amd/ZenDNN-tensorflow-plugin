@@ -6,7 +6,7 @@ The ZenDNN plugin for TensorFlow is called zentf.
 
 The zentf 2.21.0.1 plugin works seamlessly with TensorFlow version 2.21.0, offering a high-performance experience for deep learning on AMD EPYC™ platforms.
 
-> **Versioning:** Starting with this release, zentf follows TensorFlow's version numbering. The version format is `TF_MAJOR.TF_MINOR.TF_PATCH.PLUGIN_PATCH` (e.g., `2.21.0.1` targets TensorFlow 2.21.0).
+> **Versioning:** Starting with 6.0.0 release, zentf follows TensorFlow's version numbering. The version format is `TF_MAJOR.TF_MINOR.TF_PATCH.PLUGIN_PATCH` (e.g., `2.21.0.1` targets TensorFlow 2.21.0).
 
 ## Support
 
@@ -44,7 +44,7 @@ Refer to the [support matrix](https://www.amd.com/en/developer/zendnn.html#getti
 # Installation Guide
 
 This section explains how to use the Python interface. For Java and C++ interfaces, kindly look inside the respective folders within the [scripts](./scripts/) folder. To build the C++ package from source, see the [C++ Build from Source Guide](./scripts/c++/BUILD_FROM_SOURCE.md).
-> **Note:** zentf is build compatible with TensorFlow versions 2.16.0 through 2.21.0. The `./configure` script auto-detects the installed TensorFlow version and applies the matching build configuration.
+> **Note:** zentf is build compatible with TensorFlow versions 2.16.1 through 2.21.0. The `./configure` script auto-detects the installed TensorFlow version and applies the matching build configuration.
 
 ## Prerequisite
 * Create conda environment and activate it.
@@ -63,9 +63,9 @@ This section explains how to use the Python interface. For Java and C++ interfac
 git clone https://github.com/amd/ZenDNN-tensorflow-plugin.git
 cd ZenDNN-tensorflow-plugin/
 ```
-The repository defaults to main branch, to build the version 2.21.0.0 checkout the v2.21.0.0 branch.
+The repository defaults to main branch, to build the version 2.21.0.1 checkout the v2.21.0.1 branch.
 ```
-git checkout v2.21.0.0
+git checkout v2.21.0.1
 ```
 
 ### 2. Configuring &  Building the TensorFlow-ZenDNN Plug-in using script.
