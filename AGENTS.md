@@ -30,7 +30,7 @@ stock TensorFlow loads the plug-in at runtime and hands eligible ops to it.
   `version_configs/tf_<ver>/workspace.bzl`) and used as-is.
 
 zentf follows TensorFlow's version numbering: the version format is
-`TF_MAJOR.TF_MINOR.TF_PATCH.PLUGIN_PATCH` (e.g. `2.21.0.1` targets TensorFlow
+`TF_MAJOR.TF_MINOR.TF_PATCH.PLUGIN_PATCH` (e.g. `2.21.0.2` targets TensorFlow
 `2.21.0`). For the public overview, supported versions, and install
 instructions, see `README.md`.
 

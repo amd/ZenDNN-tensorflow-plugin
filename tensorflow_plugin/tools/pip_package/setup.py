@@ -35,16 +35,16 @@ from setuptools.dist import Distribution
 # change. Only bump a value when cutting a follow-up zentf release for the same
 # TF base.
 _PLUGIN_PATCH_BY_TF = {
-    '2.21.0': 1,
-    '2.20.0': 1,
-    '2.19.1': 1,
-    '2.19.0': 1,
-    '2.18.1': 1,
-    '2.18.0': 1,
-    '2.17.1': 1,
-    '2.17.0': 1,
-    '2.16.2': 1,
-    '2.16.1': 1,
+    '2.21.0': 2,
+    '2.20.0': 2,
+    '2.19.1': 2,
+    '2.19.0': 2,
+    '2.18.1': 2,
+    '2.18.0': 2,
+    '2.17.1': 2,
+    '2.17.0': 2,
+    '2.16.2': 2,
+    '2.16.1': 2,
 }
 _DEFAULT_PLUGIN_PATCH = 0
 _FALLBACK_TF_BASE = '2.21.0'
