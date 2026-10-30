@@ -56,7 +56,7 @@ Stage 6 optional clean benchmark.
    `export ZENDNNL_MANYLINUX_BUILD=1` before building from source.
 4. **git ref**: the repo branch/tag to build (default: current checkout /
    `main`). The repo defaults to `main`; released versions live on `v<ver>`
-   branches (e.g. `git checkout v2.21.0.0`).
+   branches (e.g. `git checkout v2.21.0.1`).
 
 ## ALWAYS: ask + validate the TensorFlow version FIRST
 **Do not run any build step until the TF version is confirmed AND validated.**
