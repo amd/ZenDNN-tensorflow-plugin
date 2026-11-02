@@ -200,7 +200,7 @@ cmake(
         fi
 
         # Copy AOCL Utils library.
-        copy_lib "$INSTALL_BASE/deps/aoclutils/$LIB_DIR/libaoclutils.a" "libaoclutils.a" "AOCL Utils library"
+        copy_lib "$INSTALL_BASE/deps/aoclutils/lib/libaoclutils.a" "libaoclutils.a" "AOCL Utils library"
 
         # Copy OneDNN library.
         copy_lib "$INSTALL_BASE/deps/onednn/$LIB_DIR/libdnnl.a" "libdnnl.a" "OneDNN library"
