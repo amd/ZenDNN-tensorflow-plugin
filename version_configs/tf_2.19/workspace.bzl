@@ -23,12 +23,11 @@ def amd_cpu_plugin_workspace(path_prefix = "", tf_repo_name = ""):
         url = "https://github.com/bazelbuild/rules_foreign_cc/releases/download/0.11.1/rules_foreign_cc-0.11.1.tar.gz",
     )
 
-    tf_http_archive(
+    http_archive(
         name = "zendnnl_repo",
         build_file = "//third_party:zendnnl_cmake.BUILD",
-        sha256 = "21b8111f926503e14c3c5b2a729460a5bd0eb418666208f16eff7aabac5b63ac",
-        strip_prefix = "ZenDNN-6.1.0",
-        urls = tf_mirror_urls("https://github.com/amd/ZenDNN/archive/refs/tags/v6.1.0.tar.gz"),
+        strip_prefix = "ZenDNN-zendnn-2026-WW46",
+        urls = tf_mirror_urls("https://github.com/amd/ZenDNN/archive/refs/tags/zendnn-2026-WW46.tar.gz"),
     )
 
     http_archive(
