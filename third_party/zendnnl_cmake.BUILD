@@ -190,32 +190,23 @@ cmake(
 
         # === REQUIRED DEPENDENCY LIBRARIES ===
 
-        echo "DEBUG: ZENDNNL_MANYLINUX_BUILD=${ZENDNNL_MANYLINUX_BUILD:-unset}"
-
-        # Determine library directory based on MANYLINUX build setting
-        if [ "${ZENDNNL_MANYLINUX_BUILD:-}" = "1" ] || [ "${ZENDNNL_MANYLINUX_BUILD:-}" = "true" ]; then
-            LIB_DIR="lib64"
-        else
-            LIB_DIR="lib"
-        fi
-
         # Copy AOCL Utils library.
         copy_lib "$INSTALL_BASE/deps/aoclutils/lib/libaoclutils.a" "libaoclutils.a" "AOCL Utils library"
 
         # Copy OneDNN library.
-        copy_lib "$INSTALL_BASE/deps/onednn/$LIB_DIR/libdnnl.a" "libdnnl.a" "OneDNN library"
+        copy_lib "$INSTALL_BASE/deps/onednn/lib/libdnnl.a" "libdnnl.a" "OneDNN library"
 
         # Copy AOCL DLP library.
         copy_lib "$INSTALL_BASE/deps/aocldlp/lib/libaocl-dlp.a" "libaocl-dlp.a" "AOCL DLP library"
 
         # Copy FBGEMM library.
-        copy_lib "$INSTALL_BASE/deps/fbgemm/$LIB_DIR/libfbgemm.a" "libfbgemm.a" "FBGEMM library"
+        copy_lib "$INSTALL_BASE/deps/fbgemm/lib/libfbgemm.a" "libfbgemm.a" "FBGEMM library"
 
         # Copy asmjit library (FBGEMM dependency).
-        copy_lib "$INSTALL_BASE/deps/fbgemm/$LIB_DIR/libasmjit.a" "libasmjit.a" "asmjit library"
+        copy_lib "$INSTALL_BASE/deps/fbgemm/lib/libasmjit.a" "libasmjit.a" "asmjit library"
 
         # Copy cpuinfo library (FBGEMM dependency).
-        copy_lib "$INSTALL_BASE/deps/fbgemm/$LIB_DIR/libcpuinfo.a" "libcpuinfo.a" "cpuinfo library"
+        copy_lib "$INSTALL_BASE/deps/fbgemm/lib/libcpuinfo.a" "libcpuinfo.a" "cpuinfo library"
 
         # === INTERNAL HEADERS FOR LOGGING ===
         # Copy ZenDNNL internal common headers to enable logging in ZenTF

@@ -32,9 +32,6 @@ build --copt=-Wno-ignored-attributes
 build --copt=-Wno-unused-function
 build --copt=-Wno-unused-variable
 
-# Pass environment variables to build actions
-build --action_env=ZENDNNL_MANYLINUX_BUILD
-
 #Capture entire compiler/linker logs, regardless of size.
 #Print everything in your console (useful for debugging).
 build --experimental_ui_max_stdouterr_bytes=-1

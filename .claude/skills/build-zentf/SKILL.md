@@ -52,9 +52,7 @@ Stage 6 optional clean benchmark.
    section). Ask this FIRST, before any other step. Everything downstream
    depends on it.
 2. **Interface(s)**: `Python`, `C++`, and/or `Java`. Build steps branch here.
-3. **OS family**: Ubuntu vs RHEL/Fedora/AlmaLinux/CentOS. The RHEL family needs
-   `export ZENDNNL_MANYLINUX_BUILD=1` before building from source.
-4. **git ref**: the repo branch/tag to build (default: current checkout /
+3. **git ref**: the repo branch/tag to build (default: current checkout /
    `main`). The repo defaults to `main`; released versions live on `v<ver>`
    branches (e.g. `git checkout v2.21.0.2`).
 
@@ -98,7 +96,6 @@ Toolchain requirements (from the repo prereqs / C++ build guide):
 - **Bazel 7.7.0** (`./configure` sets `.bazelversion` to this; install it if
   missing).
 - **gcc 14 and g++ 14**, **git >= 1.8**.
-- **RHEL family only:** `export ZENDNNL_MANYLINUX_BUILD=1`.
 - **Java interface additionally needs:** Maven 3.6+, JDK 11+, `JAVA_HOME` set to
   the JDK path (e.g. `/usr/lib/jvm/java-11-openjdk-amd64` on Ubuntu), and
   GLIBC >= 2.33.
@@ -307,7 +304,6 @@ prints `FPS for N images: ...`).
   `./configure` printed the matching `tf_2.NN` config.
 - Supported build range is stated in `README.md` (currently TF 2.16.0-2.21.0) —
   grep it fresh; it changes per release.
-- **RHEL/Fedora/Alma/CentOS:** `export ZENDNNL_MANYLINUX_BUILD=1` before building.
 - **Wheel filename is version/python-tag pinned** — install by glob
   (`pip install zentf-*.whl`), don't hardcode `cp312` etc.
 - **C++** needs the TF headers/libs extracted from the pip wheel, the two

@@ -90,8 +90,6 @@ ZenDNN_TensorFlow_Plugin
 - The **ZenDNN backend** (`zendnnl_repo`) is fetched by bazel from the pinned
   tarball in the selected `version_configs/tf_<ver>/workspace.bzl` — there is no
   local ZenDNN submodule/symlink to initialize.
-- RHEL/Fedora/AlmaLinux/CentOS: `export ZENDNNL_MANYLINUX_BUILD=1` before
-  building from source.
 
 For the detailed and authoritative build workflow, **use the `build-zentf`
 skill** rather than reconstructing commands by hand. The C++ build guide lives

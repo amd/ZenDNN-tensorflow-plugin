@@ -67,7 +67,6 @@ cd ZenDNN-tensorflow-plugin/
 ### 2. Configuring &  Building the TensorFlow-ZenDNN Plug-in using script.
 
 >**Notes:**
->* ```export ZENDNNL_MANYLINUX_BUILD=1``` is needed for build from source for RHEL/FEDORA/Almalinux/CentOS OS families.
 >* Configure & Build Tensorflow-ZenDNN Plug-in manually by following the steps [3-6].
 
 ```
