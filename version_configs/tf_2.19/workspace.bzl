@@ -26,8 +26,8 @@ def amd_cpu_plugin_workspace(path_prefix = "", tf_repo_name = ""):
     http_archive(
         name = "zendnnl_repo",
         build_file = "//third_party:zendnnl_cmake.BUILD",
-        strip_prefix = "ZenDNN-zendnn-2026-WW46",
-        urls = tf_mirror_urls("https://github.com/amd/ZenDNN/archive/refs/tags/zendnn-2026-WW46.tar.gz"),
+        strip_prefix = "ZenDNN-zendnn-2026-WW47",
+        urls = tf_mirror_urls("https://github.com/amd/ZenDNN/archive/refs/tags/zendnn-2026-WW47.tar.gz"),
     )
 
     http_archive(
