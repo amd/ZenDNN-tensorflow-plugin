@@ -74,7 +74,7 @@ jobs:
     secrets: inherit
     
   ZenDNN_TensorFlow_PR:
-    runs-on: [amd-zenai-arc-large-dind]
+    runs-on: [amd-zenai-arc-large-af]
     needs: [keyword_check ,syntactic_check, trailing_check, unnecessary_check , jira-id-check , license-header-check  ]
     if: ${{ github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch'}} 
     env:
@@ -572,7 +572,7 @@ jobs:
 
        
   ZenDNN_TensorFlow_Push:
-    runs-on: [amd-zenai-arc-large-dind]
+    runs-on: [amd-zenai-arc-large-af]
     if: ${{ github.event_name == 'push' }}
     env:
       PYTHON_VERSION: '3.12'
