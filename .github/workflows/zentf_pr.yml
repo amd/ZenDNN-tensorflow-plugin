@@ -446,6 +446,9 @@ jobs:
         
       - name: Run Kernel Tests
         if: success()
+        env:
+          HARBOR_USERNAME: ${{ secrets.HARBOR_USERNAME }}
+          HARBOR_PASSWORD: ${{ secrets.HARBOR_PASSWORD }}
         run: |
           WHEEL_FILE=$(find "$WORKSPACE" -maxdepth 1 -name "zentf*.whl" | head -n 1)
              if [ -z "$WHEEL_FILE" ]; then
@@ -785,6 +788,9 @@ jobs:
         
       - name: Run Kernel Tests
         if: success()
+        env:
+          HARBOR_USERNAME: ${{ secrets.HARBOR_USERNAME }}
+          HARBOR_PASSWORD: ${{ secrets.HARBOR_PASSWORD }}
         run: |
           WHEEL_FILE=$(find "$WORKSPACE" -maxdepth 1 -name "zentf*.whl" | head -n 1)
              if [ -z "$WHEEL_FILE" ]; then
