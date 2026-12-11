@@ -62,7 +62,6 @@ cmake(
         "ZENDNNL_DEPENDS_JSON": "ON",
         "ZENDNNL_DEPENDS_AOCLDLP": "ON",  # Enabled: Deep Learning Performance library
         "ZENDNNL_DEPENDS_LIBXSMM": "OFF",
-        "ZENDNNL_DEPENDS_FBGEMM": "ON",
 
         # ZenDNNL Library Build Options.
         "ZENDNNL_LIB_BUILD_ARCHIVE": "ON",
@@ -120,9 +119,6 @@ cmake(
         "libaoclutils.a",
         "libdnnl.a",
         "libaocl-dlp.a",
-        "libfbgemm.a",
-        "libasmjit.a",
-        "libcpuinfo.a",
     ],
 
     # Copy all libraries and headers to the right locations.
@@ -182,9 +178,6 @@ cmake(
         # Copy AOCL DLP headers.
         copy_headers "$INSTALL_BASE/deps/aocldlp/include" "AOCL DLP"
 
-        # Copy FBGEMM headers.
-        copy_headers "$INSTALL_BASE/deps/fbgemm/include" "FBGEMM"
-
         # Copy OneDNN headers.
         copy_headers "$INSTALL_BASE/deps/onednn/include" "OneDNN"
 
@@ -198,15 +191,6 @@ cmake(
 
         # Copy AOCL DLP library.
         copy_lib "$INSTALL_BASE/deps/aocldlp/lib/libaocl-dlp.a" "libaocl-dlp.a" "AOCL DLP library"
-
-        # Copy FBGEMM library.
-        copy_lib "$INSTALL_BASE/deps/fbgemm/lib/libfbgemm.a" "libfbgemm.a" "FBGEMM library"
-
-        # Copy asmjit library (FBGEMM dependency).
-        copy_lib "$INSTALL_BASE/deps/fbgemm/lib/libasmjit.a" "libasmjit.a" "asmjit library"
-
-        # Copy cpuinfo library (FBGEMM dependency).
-        copy_lib "$INSTALL_BASE/deps/fbgemm/lib/libcpuinfo.a" "libcpuinfo.a" "cpuinfo library"
 
         # === INTERNAL HEADERS FOR LOGGING ===
         # Copy ZenDNNL internal common headers to enable logging in ZenTF
